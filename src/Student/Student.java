@@ -40,7 +40,7 @@ public class Student{
     }
     void helloStudent(String id, Scanner sc){
         while (true) {  
-            System.out.println("----- STUDENT HOME SCREEN ----- \n1. View Salary Payments \n2. View My Details \n3. Exit");
+            System.out.println("----- STUDENT HOME SCREEN ----- \n1. View Marks \n2. View My Payment Details \n3. Exit");
             int choice = sc.nextInt();
             switch (choice) {
                 case 1:

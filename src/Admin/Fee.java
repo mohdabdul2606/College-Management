@@ -4,30 +4,32 @@ import java.util.*;
 public class Fee{
     void feeManagement(){
         loadFees();
-        System.out.println("-----Fee Management-----");
-        System.out.println("\n1. Make Payment \n2.View History \n3. Display Dues \n4. Display All Dues \n5. Exit");
-        Scanner sc = new Scanner(System.in);
-        int choice = sc.nextInt();
-        switch (choice) {
-            case 1:
-                makePayment(sc);
-                break;
-            case 2:
-                //View History
-                viewHistory(sc);
-                break;
-            case 3:
-                //Dues
-                displayDues(sc);
-                break;
-            case 4:
-                //Display
-                displayAllDues();
-                break;
-            case 5:
-                return;
-            default:
-                System.out.println("Invalid Choice");
+        while (true) { 
+            System.out.println("-----Fee Management-----");
+            System.out.println("\n1. Make Payment \n2.View History \n3. Display Dues \n4. Display All Dues \n5. Exit");
+            Scanner sc = new Scanner(System.in);
+            int choice = sc.nextInt();
+            switch (choice) {
+                case 1:
+                    makePayment(sc);
+                    break;
+                case 2:
+                    //View History
+                    viewHistory(sc);
+                    break;
+                case 3:
+                    //Dues
+                    displayDues(sc);
+                    break;
+                case 4:
+                    //Display
+                    displayAllDues();
+                    break;
+                case 5:
+                    return;
+                default:
+                    System.out.println("Invalid Choice");
+            }
         }
     }
     void loadFees() {
@@ -93,9 +95,11 @@ public class Fee{
         }
 
         FeeNode temp = searchLatestFee(id);
-        if(temp == null){
-            System.out.println("No Fee Record Found");
-            return;
+        if(temp == null) {
+            System.out.println("First Fee Payment");
+            temp = new FeeNode(id, 10000, 5000, 2000, 25000, 0, "Initial");
+            addFee(id, 10000, 5000, 2000, 25000, 0, "Initial");
+            temp = head;
         }
         int transport = temp.transportFee;
         int lab = temp.labFee;
